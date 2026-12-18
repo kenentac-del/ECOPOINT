@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123c2b">
+    <title>ECOPOINT | Recycling Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION SECTION -->
+
+    <div id="authView" class="auth-view">
+
+        <div class="auth-brand">
+            <div class="brand-icon">♻</div>
+            <h1>ECOPOINT</h1>
+            <p>Recycling Management System</p>
+        </div>
+
+        <!-- LOGIN -->
+
+        <section id="loginSection" class="auth-card">
+
+            <div class="auth-heading">
+                <h2>Welcome Back!</h2>
+                <p>Sign in to your ECOPOINT account.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <!-- LOGIN PASSWORD WITH SHOW/HIDE -->
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle-button"
+                            data-toggle-password="loginPassword"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginButton" class="primary-button">
+                    Sign In
+                </button>
+
+                <p id="loginMessage" class="form-message" role="status"></p>
+
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <button type="button" id="showRegisterButton" class="text-button">
+                    Create Account
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION -->
+
+        <section id="registerSection" class="auth-card" hidden>
+
+            <div class="auth-heading">
+                <h2>Create Account</h2>
+                <p>Join ECOPOINT and start earning recycling points.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="registerFullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="registerFullName"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input
+                        type="text"
+                        id="registerUsername"
+                        placeholder="Choose a username"
+                        maxlength="50"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <!-- REGISTER PASSWORD WITH SHOW/HIDE -->
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle-button"
+                            data-toggle-password="registerPassword"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CONFIRM PASSWORD WITH SHOW/HIDE -->
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="password-input-wrapper">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle-button"
+                            data-toggle-password="confirmPassword"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerButton" class="primary-button">
+                    Create Account
+                </button>
+
+                <p id="registerMessage" class="form-message" role="status"></p>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <button type="button" id="showLoginButton" class="text-button">
+                    Sign In
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="auth-footer">
+            © 2026 ECOPOINT Recycling Management System
+        </footer>
+
+    </div>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <div id="appView" class="app-view" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>♻ ECOPOINT</h2>
+                <p>Recycling Management</p>
+            </div>
+
+            <!-- ADMIN NAVIGATION -->
+
+            <nav id="adminNavigation" hidden>
+
+                <p class="nav-label">ADMIN MENU</p>
+
+                <a href="#admin-dashboard" class="nav-link active"
+                   data-page="admin-dashboard">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#admin-users" class="nav-link"
+                   data-page="admin-users">
+                    <span>♙</span> Users
+                </a>
+
+                <a href="#admin-transactions" class="nav-link"
+                   data-page="admin-transactions">
+                    <span>↻</span> Transactions
+                </a>
+
+            </nav>
+
+            <!-- USER NAVIGATION -->
+
+            <nav id="userNavigation" hidden>
+
+                <p class="nav-label">USER MENU</p>
+
+                <a href="#my-dashboard" class="nav-link active"
+                   data-page="my-dashboard">
+                    <span>▦</span> My Dashboard
+                </a>
+
+                <a href="#my-transactions" class="nav-link"
+                   data-page="my-transactions">
+                    <span>↻</span> My Transactions
+                </a>
+
+                <a href="#my-account" class="nav-link"
+                   data-page="my-account">
+                    <span>♙</span> My Account
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>ECOPOINT System</p>
+                <small>Recycling for a better future</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Welcome to ECOPOINT.</p>
+                </div>
+
+                <div class="topbar-user">
+
+                    <div class="user-avatar">♙</div>
+
+                    <div class="user-info">
+                        <strong id="headerUserName">User</strong>
+                        <small id="headerUserRole">User</small>
+                    </div>
+
+                    <button type="button" id="logoutButton" class="logout-button">
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ADMIN DASHBOARD -->
+
+            <section id="admin-dashboard" class="page active-page">
+
+                <div class="welcome-banner">
+                    <div>
+                        <p class="welcome-label">ADMINISTRATOR PORTAL</p>
+                        <h2>Welcome to ECOPOINT!</h2>
+                        <p>Monitor recycling activities and system performance.</p>
+                    </div>
+                    <div class="welcome-icon">♻</div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Recycling Points</p>
+                        <h2 id="totalPoints">0</h2>
+                        <span>Accumulated points</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Metal Recycled</p>
+                        <h2 id="metalCount">0</h2>
+                        <span>Total metal items</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Plastic Recycled</p>
+                        <h2 id="plasticCount">0</h2>
+                        <span>Total plastic items</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Registered Users</p>
+                        <h2 id="userCount">0</h2>
+                        <span>Total ECOPOINT users</span>
+                    </div>
+
+                </div>
+
+                <section class="content-card">
+                    <h2>System Overview</h2>
+                    <p>
+                        Manage registered users, monitor recycling transactions,
+                        and track accumulated points.
+                    </p>
+                </section>
+
+            </section>
+
+
+            <!-- ADMIN USERS -->
+
+            <section id="admin-users" class="page">
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Register New User</h2>
+                            <p>Add an RFID user to the ECOPOINT system.</p>
+                        </div>
+                    </div>
+
+                    <form id="addUserForm" class="user-form">
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Enter user's full name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rfidUID">RFID UID</label>
+                            <input
+                                type="text"
+                                id="rfidUID"
+                                placeholder="Enter RFID UID"
+                                maxlength="50"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" id="addUserButton" class="primary-button">
+                            + Register User
+                        </button>
+
+                        <p id="formMessage" class="form-message" role="status"></p>
+
+                    </form>
+
+                </section>
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Registered Users</h2>
+                            <p>View ECOPOINT users and their recycling points.</p>
+                        </div>
+                    </div>
+
+                    <div class="search-container">
+                        <input
+                            type="search"
+                            id="userSearch"
+                            placeholder="Search by name or RFID UID..."
+                        >
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>RFID UID</th>
+                                    <th>Full Name</th>
+                                    <th>Username</th>
+                                    <th>Total Points</th>
+                                    <th>Metal</th>
+                                    <th>Plastic</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="usersTable">
+                                <tr>
+                                    <td colspan="7">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- ADMIN TRANSACTIONS -->
+
+            <section id="admin-transactions" class="page">
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>All Recycling Transactions</h2>
+                            <p>Complete history of recycling activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>RFID UID</th>
+                                    <th>User Name</th>
+                                    <th>Material</th>
+                                    <th>Points Earned</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactionTable">
+                                <tr>
+                                    <td colspan="5">No transactions available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- USER DASHBOARD -->
+
+            <section id="my-dashboard" class="page">
+
+                <div class="welcome-banner">
+                    <div>
+                        <p class="welcome-label">USER PORTAL</p>
+                        <h2>Hello, <span id="dashboardUserName">User</span>!</h2>
+                        <p>Thank you for helping create a cleaner environment.</p>
+                    </div>
+                    <div class="welcome-icon">♻</div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>My Total Points</p>
+                        <h2 id="myTotalPoints">0</h2>
+                        <span>Your accumulated points</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Metal Recycled</p>
+                        <h2 id="myMetalCount">0</h2>
+                        <span>Total metal items</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Plastic Recycled</p>
+                        <h2 id="myPlasticCount">0</h2>
+                        <span>Total plastic items</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Transactions</p>
+                        <h2 id="myTransactionCount">0</h2>
+                        <span>Your recycling activities</span>
+                    </div>
+
+                </div>
+
+                <section class="content-card">
+                    <h2>Keep Recycling!</h2>
+                    <p>
+                        Every recycled item helps reduce waste.
+                        Continue collecting points through ECOPOINT.
+                    </p>
+                </section>
+
+            </section>
+
+
+            <!-- USER TRANSACTIONS -->
+
+            <section id="my-transactions" class="page">
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>My Recycling History</h2>
+                            <p>View your personal recycling transactions.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Points Earned</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="myTransactionTable">
+                                <tr>
+                                    <td colspan="3">No transactions available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- USER ACCOUNT -->
+
+            <section id="my-account" class="page">
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>My Account</h2>
+                            <p>View your ECOPOINT account information.</p>
+                        </div>
+                    </div>
+
+                    <div class="account-details">
+
+                        <div class="account-detail">
+                            <span>Full Name</span>
+                            <strong id="accountFullName">-</strong>
+                        </div>
+
+                        <div class="account-detail">
+                            <span>Username</span>
+                            <strong id="accountUsername">-</strong>
+                        </div>
+
+                        <div class="account-detail">
+                            <span>Account Role</span>
+                            <strong id="accountRole">User</strong>
+                        </div>
+
+                        <div class="account-detail">
+                            <span>RFID UID</span>
+                            <strong id="accountRFID">Not linked</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DELETE ACCOUNT SECTION -->
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Delete Account</h2>
+                            <p>
+                                Deactivate your ECOPOINT account.
+                                Your recycling transaction history will be preserved.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="deleteAccountButton"
+                        class="logout-button"
+                    >
+                        Delete My Account
+                    </button>
+
+                    <p
+                        id="deleteAccountMessage"
+                        class="form-message"
+                        role="status"
+                    ></p>
+
+                </section>
+
+            </section>
+
+
+            <!-- USER DETAILS MODAL -->
+
+            <div id="userModal" class="modal" hidden>
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <div>
+                            <h2>User Details</h2>
+                            <p>Individual recycling information</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="closeUserModal"
+                            class="close-button"
+                            aria-label="Close"
+                        >&times;</button>
+                    </div>
+
+                    <div id="userDetailsContent">
+                        Loading user details...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer>
+                © 2026 ECOPOINT Recycling Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="app.js"></script>
+
+</body>
+</html>
